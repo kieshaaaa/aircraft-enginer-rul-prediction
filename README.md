@@ -24,15 +24,16 @@ Place train_FD001.txt, test_FD001.txt and RUL_FD001.txt in Colab's /content fold
 - Interactive Gradio interface
 
 ## Results (100 test engines)
+
 | Model | MAE | RMSE | NASA score |
 |---|---|---|---|
-| Naive baseline | [ ] | [ ] | [ ] |
-| Linear Regression | [ ] | [ ] | [ ] |
-| Random Forest | [ ] | [ ] | [ ] |
-| XGBoost | [ ] | [ ] | [ ] |
-| 1D CNN | [ ] | [ ] | [ ] |
-| LSTM | [ ] | [ ] | [ ] |
-| GRU | [ ] | [ ] | [ ] |
+| Naive baseline | 35.90 | 43.00 | 32,772.2 |
+| Linear Regression | 17.60 | 21.87 | 1,303.7 |
+| Random Forest | 13.26 | 18.29 | 1,173.7 |
+| XGBoost | 13.65 | 18.76 | 1,164.7 |
+| **LSTM** | **12.23** | **16.61** | **464.7** |
+
+Errors are in cycles (one cycle is roughly one flight). Lower is better for all three metrics. The NASA score penalises late predictions (overestimating remaining life) more heavily than early ones. The LSTM was the best model on every metric.
 
 ![Predicted vs actual RUL](images/predicted_vs_actual.png)
 ![SHAP sensor importance](images/shap_importance.png)
